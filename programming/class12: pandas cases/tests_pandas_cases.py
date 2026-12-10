@@ -254,6 +254,22 @@ _BUILDERS = {1: _clinic, 2: _delivery, 3: _university, 4: _subscriptions, 5: _bi
 from tests_more_cases import MORE_BUILDERS
 _BUILDERS.update(MORE_BUILDERS)
 
+from tests_string_cases import STRING_BUILDERS
+
+
+def _with_string_task(base_builder, key, string_builder):
+    def build():
+        expected = base_builder()
+        expected[key] = string_builder()
+        return expected
+    return build
+
+
+_BUILDERS = {
+    number: _with_string_task(builder, *STRING_BUILDERS[number])
+    for number, builder in _BUILDERS.items()
+}
+
 
 def _compare(actual, expected, path):
     if not isinstance(actual, dict):
